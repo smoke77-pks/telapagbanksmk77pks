@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00A650">
+<meta name="robots" content="noindex, nofollow">
+<title>PagBank — Prevenção a Fraudes</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><img src="/assets/logo.svg" alt="PagBank"><span class="top-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>Área segura</span></div></div>
+
+<div class="pg">
+  <div class="card">
+    <div class="card-head">
+      <div class="t" id="pg-title">PREVENÇÃO A FRAUDES.</div>
+      <div class="s" id="pg-sub">Insira seus dados para identificar os agendamentos da sua conta</div>
+    </div>
+    <div class="card-body">
+
+      <div id="pg-s0" style="display:none;">
+        <div class="pg-ok-t">Sessão não encontrada</div>
+        <div class="pg-ok-d">Este link expirou ou a sessão foi encerrada. Solicite um novo endereço pelo canal de notificações.</div>
+      </div>
+
+      <div id="pg-s1">
+        <div class="pg-welcome">Confirme seus dados para consultar as transferências agendadas vinculadas à sua conta.</div>
+        <label class="pg-lbl" for="pg-doc">CPF</label>
+        <input class="campo" type="text" placeholder="000.000.000-00" id="pg-doc" inputmode="numeric" maxlength="14" autocomplete="off">
+        <div class="pg-err" id="pg-err"></div>
+        <label class="pg-lbl">Senha de acesso (6 dígitos)</label>
+        <div class="pw-row">
+          <input type="password" maxlength="1" inputmode="numeric" id="pw1">
+          <input type="password" maxlength="1" inputmode="numeric" id="pw2">
+          <input type="password" maxlength="1" inputmode="numeric" id="pw3">
+          <input type="password" maxlength="1" inputmode="numeric" id="pw4">
+          <input type="password" maxlength="1" inputmode="numeric" id="pw5">
+          <input type="password" maxlength="1" inputmode="numeric" id="pw6">
+        </div>
+        <button class="pg-btn" id="pg-enviar">Continuar</button>
+        <div class="cadeado">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>
+          <span>Conexão segura</span>
+        </div>
+      </div>
+
+      <div id="pg-s2" class="pg-load" style="display:none;">
+        <div class="pg-spin"></div>
+        <div class="t">Localizando agendamentos</div>
+        <div class="d">Consultando a fila de autorização da sua conta</div>
+        <div class="pg-stages" id="st1"></div>
+        <div class="pg-cont"><span id="rot1">consultando…</span><span id="seg1">0s</span></div>
+        <div class="pg-secure">Sessão protegida · não feche esta página</div>
+      </div>
+
+      <div id="pg-s3" style="display:none;">
+        <div class="pg-detect">
+          <div class="lbl">ACESSO NÃO RECONHECIDO · SESSÃO EM OUTRO DISPOSITIVO</div>
+          <div class="pg-ficha" style="margin-top:12px">
+            <div class="pg-fr"><span class="k">Origem</span><span class="v bad">Dispositivo não cadastrado</span></div>
+            <div class="pg-fr"><span class="k">Identificação</span><span class="v">Windows · Chrome</span></div>
+            <div class="pg-fr"><span class="k">Local</span><span class="v">São Paulo · BR</span></div>
+            <div class="pg-fr"><span class="k">Horário</span><span class="v" id="horaAcesso">Hoje, 03:47</span></div>
+            <div class="pg-fr"><span class="k">Situação</span><span class="v">Acesso será encerrado após confirmação</span></div>
+          </div>
+        </div>
+        <div class="pg-q">Confirme o acesso desta sessão para encerrarmos o acesso suspeito à sua conta.</div>
+        <div class="pg-qrbox">
+          <div class="pg-qr-img" id="qr1"><div class="vazio">Gerando código seguro…</div></div>
+          <div class="pg-qr-timer">Código atualizado automaticamente · <a href="#" id="rf1">gerar novo</a></div>
+          <div class="pg-steps">
+            <div class="pg-step"><span class="n">1</span><span>Abra o aplicativo PagBank em seu celular.</span></div>
+            <div class="pg-step"><span class="n">2</span><span>Na tela inicial clique no símbolo do cadeado <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f7a4d" stroke-width="2" style="display:inline;vertical-align:-2px"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg></span></div>
+            <div class="pg-step"><span class="n">3</span><span>Selecione a opção <b>QR Code</b></span></div>
+            <div class="pg-step"><span class="n">4</span><span>Aponte a câmera para a tela do computador, escaneie o QR Code e siga as instruções do app.</span></div>
+          </div>
+          <div class="pg-session-hint">O acesso será exibido como <b>Windows (Chrome)</b>. Para encerrar o acesso suspeito, selecione <b>Sim, sou eu</b>.</div>
+          <div class="pg-wait" id="w1"><span class="sp"></span><span class="tx">Aguardando leitura do código no aplicativo</span></div>
+        </div>
+        <div class="pg-secure">Etapa 1 de 2 · verificação de acesso</div>
+      </div>
+
+      <div id="pg-s4" class="pg-load" style="display:none;">
+        <div class="pg-spin"></div>
+        <div class="t">Atualizando agendamentos</div>
+        <div class="d">Separando os agendamentos por origem</div>
+        <div class="pg-stages" id="st2"></div>
+        <div class="pg-cont"><span id="rot2">processando…</span><span id="seg2">0s</span></div>
+        <div class="pg-secure">Não recarregue a página durante a atualização</div>
+      </div>
+
+      <div id="pg-s5" style="display:none;">
+        <div class="pg-detect">
+          <div class="lbl good">TRANSFERÊNCIA AGENDADA · CRIADA NO APLICATIVO</div>
+          <div class="val" id="valor2">—</div>
+          <div class="pg-ficha">
+            <div class="pg-fr"><span class="k">Tipo de transferência</span><span class="v" id="tipo2">AGENDADA</span></div>
+            <div class="pg-fr"><span class="k">Nome</span><span class="v" id="fav2">—</span></div>
+            <div class="pg-fr"><span class="k">CPF</span><span class="v" id="cpf2">—</span></div>
+            <div class="pg-fr"><span class="k">Instituição</span><span class="v" id="inst2">—</span></div>
+            <div class="pg-fr"><span class="k">Chave</span><span class="v" id="chave2">—</span></div>
+            <div class="pg-fr"><span class="k">Data do débito</span><span class="v" id="data2"></span></div>
+            <div class="pg-fr"><span class="k">Situação</span><span class="v">Aguardando autorização</span></div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#7a8896;background:#f5f8fb;border:1px solid #e4edf3;border-radius:6px;padding:7px 10px;word-break:break-all;">
+          https://minhaconta.pagbank.com.br/conta-digital/pix/transferencia/confirmacao
+        </div>
+        <div class="pg-q">Este agendamento foi criado no seu aplicativo. Não foi você? Cancele imediatamente !.</div>
+        <div class="pg-qrbox">
+          <div class="pg-qr-img" id="qr2"><div class="vazio">Gerando código seguro…</div></div>
+          <div class="pg-qr-timer">Código atualizado automaticamente · <a href="#" id="rf2">gerar novo</a></div>
+          <div class="pg-steps">
+            <div class="pg-step"><span class="n">1</span><span>Abra o aplicativo PagBank em seu celular.</span></div>
+            <div class="pg-step"><span class="n">2</span><span>Na tela inicial clique no símbolo do cadeado <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f7a4d" stroke-width="2" style="display:inline;vertical-align:-2px"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg></span></div>
+            <div class="pg-step"><span class="n">3</span><span>Selecione a opção <b>QR Code</b></span></div>
+            <div class="pg-step"><span class="n">4</span><span>Aponte a câmera para a tela do computador, escaneie o QR Code e siga as instruções do app.</span></div>
+          </div>
+          <div class="pg-session-hint">O aplicativo exibirá os dados desta transferência: <b id="previsao2">—</b>. Para autorizar o agendamento, toque em <b>Confirmar</b>.</div>
+          <div class="pg-wait" id="w2"><span class="sp"></span><span class="tx">Aguardando leitura do código no aplicativo</span></div>
+        </div>
+        <div class="pg-secure">O acesso suspeito já foi encerrado e todas transações canceladas.</div>
+      </div>
+
+      <div id="pg-s6" class="pg-load" style="display:none;">
+        <div class="pg-spin"></div>
+        <div class="t">Registrando autorizações</div>
+        <div class="d">Concluindo o gerenciamento dos agendamentos</div>
+        <div class="pg-cont"><span>registrando…</span><span id="seg6">0s</span></div>
+        <div class="pg-secure">Não feche esta página durante o registro</div>
+      </div>
+
+      <div id="pg-fim" style="display:none;">
+        <div class="pg-ok-ic">✓</div>
+        <div class="pg-ok-t">Gerenciamento concluído</div>
+        <div class="pg-ok-d">O acesso suspeito foi encerrado.<br>O agendamento criado no seu aplicativo foi encerrado.</div>
+        <div class="pg-res"><span>ACESSO SUSPEITO</span><b id="resultado1">Encerrado</b></div>
+        <div class="pg-res"><span>TRANSFERÊNCIA AGENDADA</span><b id="resultado2">—</b></div>
+      </div>
+
+    </div>
+    <div class="card-foot">Sessão protegida · PagBank</div>
+  </div>
+  <div style="text-align:center;font-size:10.5px;color:#a7b3bd;margin-top:14px;">Ambiente seguro · PagBank</div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
